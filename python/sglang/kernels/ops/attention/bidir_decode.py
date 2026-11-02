@@ -43,7 +43,7 @@ def _split_count(
     BLOCK_N: tl.constexpr, BPS: tl.constexpr,
     NSPLIT: tl.constexpr, NSPLIT_MIN: tl.constexpr,
 ):
-    """Splits this request's key range is actually cut into.
+    """Number of splits this request's key range is actually cut into.
 
     NSPLIT is the grid, which a CUDA graph bakes at capture time, so the count
     is narrowed here instead. Both kernels must agree on it: the decode kernel

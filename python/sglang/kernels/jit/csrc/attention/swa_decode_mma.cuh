@@ -89,8 +89,7 @@ __global__ __launch_bounds__(NW * 32) void swa_mma_kernel(
   constexpr int KCH = DQK / 8;   // 24 x 16 B chunks per K row
   constexpr int VCH = DV / 8;    // 16 x 16 B chunks per V row
   // The PV ldm4t always reads a full 16-row k-step, so an odd NKT addresses 16
-  // rows past NPAD. Those lanes feed no mma, but the address must exist: do not
-  // drop these rows on the grounds that some later buffer would absorb them.
+  // rows past NPAD. Those lanes feed no mma, but the addresses must exist.
   constexpr int VROWS = NPAD + 16;
 
   extern __shared__ char smem[];

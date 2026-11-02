@@ -712,9 +712,8 @@ class DFlashDraftModel(nn.Module):
         if folded:
             logger.info("Folded the draft value scale into %d o_proj weights", folded)
         elif any(layer.self_attn.v_scale is not None for layer in self.layers):
-            # Re-folding would square the constant, so it is skipped, which
-            # leaves weights written after the first fold unscaled. Neither
-            # outcome is silently correct, so say so.
+            # Re-folding would square the constant, so it is skipped, which leaves
+            # weights written after the first fold unscaled.
             logger.warning(
                 "Draft weights were loaded again after the value scale was "
                 "folded; the new weights are NOT scaled. Restart rather than "

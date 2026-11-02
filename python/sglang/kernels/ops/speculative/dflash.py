@@ -329,7 +329,7 @@ def _draft_top1_pack_kernel(
 
     The high 32 bits hold the maximum as an order-preserving signed key, the low
     32 bits hold the global token id, so a plain integer comparison across ranks
-    ranks the candidates by logit.
+    orders the candidates by logit.
     """
     row = tl.program_id(0).to(tl.int64)
     row_ptr = logits_ptr + row * row_stride
